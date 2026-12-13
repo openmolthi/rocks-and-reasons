@@ -1,0 +1,48 @@
+// Rocks and Reasons service worker: keeps the whole game available offline.
+// Bump VERSION whenever any cached file changes, so phones pick up the new build.
+const VERSION = 'rrl-2026-12-13-1';
+const FILES = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon-180.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(VERSION)
+      .then((cache) => cache.addAll(FILES.map((url) => new Request(url, { credentials: 'same-origin', cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+// Cache first, so the game opens instantly and without a connection. When online, refresh the
+// cached copy in the background so the next launch has the latest build.
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(
+    caches.open(VERSION).then((cache) =>
+      cache.match(request, { ignoreSearch: true }).then((cached) => {
+        const refresh = fetch(request)
+          .then((response) => {
+            if (response && response.ok) cache.put(request, response.clone());
+            return response;
+          })
+          .catch(() => cached);
+        return cached || refresh;
+      })
+    )
+  );
+});
