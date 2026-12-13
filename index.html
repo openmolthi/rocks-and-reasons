@@ -109,7 +109,11 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 #lvl{position:absolute;top:calc(env(safe-area-inset-top) + 30px);left:calc(env(safe-area-inset-left) + 12px);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--hud,var(--ink));opacity:.85}
 .pilot{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .pilot input{flex:1;min-height:46px;padding:0 12px;border-radius:2px;border:1px solid var(--line);background:#04141a;color:var(--ink);font:600 16px/1 var(--mono);letter-spacing:.04em;-webkit-user-select:text;user-select:text;outline:none;-webkit-appearance:none;appearance:none}
-.pilot input:focus{border-color:var(--teal)}
+.pilot input:focus,.pilot select:focus{border-color:var(--teal)}
+.pilot span{flex:none;width:44px}
+.pilot select{flex:1;min-height:46px;padding:0 10px;border-radius:2px;border:1px solid var(--line);background:#04141a;color:var(--ink);font:600 15px/1.2 var(--mono);outline:none;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+#topicnote{margin:6px 0 0;min-height:1.5em}
+#qbrief{margin:12px 0 0;font-size:14.5px}
 .pilot input::placeholder{color:#5d807b;font-weight:400}
 #opilot{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:8px 0 0}
 #opilot:empty{display:none}
@@ -691,7 +695,7 @@ function pickQ(){const wantHard=Math.random()<.3+Math.min(score,30)/100;
  let pool=QS.map((q,i)=>i).filter(i=>!used.has(i));if(!pool.length){used.clear();pool=QS.map((q,i)=>i)}
  let fresh=pool.filter(i=>!seen.has(i));if(!fresh.length){seen=new Set([...seen].filter(i=>used.has(i)));fresh=pool.filter(i=>!seen.has(i));if(!fresh.length)fresh=pool}
  let pref=fresh.filter(i=>(QS[i][1]===2)===wantHard);if(!pref.length)pref=fresh;
- const i=pref[Math.floor(Math.random()*pref.length)];used.add(i);seen.add(i);LS.set('seen',[...seen]);return i}
+ const i=pref[Math.floor(Math.random()*pref.length)];used.add(i);seen.add(i);LS.set(seenKey,[...seen]);return i}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 function askQ(mode){qMode=mode||'crash';const i=pickQ(),q=QS[i];curQ=q;const opts=[q[3],...q[4]].map((t,k)=>({t,ok:k===0})).sort(()=>Math.random()-.5);
  $('qcat').textContent=CATS[q[0]];$('qhard').style.display=q[1]===2?'inline-block':'none';$('qtext').textContent=q[2];
@@ -1052,7 +1056,7 @@ window.RR_DEBUG={get s(){return{y:ship.y,vy:ship.vy,state,score,mode,fx:FX.on,gl
 // --- Event log: one case per run, one event per thing that happened. No device identifiers are recorded, only a
 // random run id, play data, the screen size and the player name if one was typed in. Stored on this device only.
 const LOG=(()=>{
- const VERSION='2026-12-13a',KEY='rr_log',MAX_RUNS=80,MAX_EVENTS=2500;
+ const VERSION='2026-12-13b',KEY='rr_log',MAX_RUNS=80,MAX_EVENTS=2500;
  let runs=[];try{runs=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){}
  let cur=null,lastTap=0,lastGate=0,gateTaps=0,asked=0,qCtx=null,lastOk=null,chaos=null,quitFlag=false;
  const n1=v=>Math.round(v*10)/10,alt=()=>n1(100-ship.y);
@@ -1076,7 +1080,7 @@ const LOG=(()=>{
  wrap(()=>startRun,f=>startRun=f,(f,a)=>{if(cur)close('abandoned');const r=f.apply(null,a);
   let standalone=false;try{standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true}catch(e){}
   cur={id:Math.random().toString(16).slice(2,10),t:Date.now(),e:[],c:{taps:0,gates_passed:0,questions_asked:0,answers_right:0,answers_wrong:0,hard_answers_right:0,best_streak:0,trivia_points:0,chaos_points:0,close_shaves:0,max_speed:0,crashes:0,revivals:0,chaos_modes:0,items_used:0,buoys_collected:0,rewards:0,colour_switches:0,
-   player:pilot,run_number:runs.length+1,screen:W+'x'+H,display_mode:standalone?'home screen app':'browser',look:FX.on?'webgl':'plain',game_version:VERSION,
+   player:pilot,deck:DECKS.id,run_number:runs.length+1,screen:W+'x'+H,display_mode:standalone?'home screen app':'browser',look:FX.on?'webgl':'plain',game_version:VERSION,
    start_weekday:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()],start_hour:new Date().getHours()}};
   lastTap=lastGate=Date.now();gateTaps=0;lastOk=null;chaos=null;ev('Run started',{best_before:best});return r});
  wrap(()=>flap,f=>flap=f,(f,a)=>{const now=Date.now(),o=flight();o.seconds_since_tap=n1((now-lastTap)/1000);lastTap=now;gateTaps++;ev('Thrust tap',o);return f.apply(null,a)});
@@ -1236,6 +1240,75 @@ RR_DEBUG.chaos=m=>{if(m&&mode!==m){modeOrder=[m];nextChaos=score}return mode?{mo
 RR_DEBUG.dropOrb=()=>{if(mode==='brick'&&M.orb.on){ptrX=M.orb.x<Wu/2?Wu-2:2;M.px=ptrX;M.orb.y=95;M.orb.vy=Math.abs(M.orb.vy)||40;M.orb.vx=0}};
 RR_DEBUG.points=n=>{score+=n;hud();return score};RR_DEBUG.centre=()=>{ship.y=50;ship.vy=0};RR_DEBUG.noChaos=()=>{nextChaos=1e9};RR_DEBUG.gates=()=>gates.filter(g=>g.x<Wu+14).length;
 // ==== PLAY END ====
+
+// ==== DECKS BEGIN ==== (topics: play a deck file instead of the built-in trivia; study-only mode. Source: src/decks.js)
+// A deck is a JSON file in decks/ (format rr-deck/1, checked by tools/check_deck.py). Choosing one swaps its
+// questions into QS and its concepts into CATS, so the whole game (crash questions, bonus questions, buoys, log)
+// runs on that topic. "Seen" is remembered per deck. Deck files are fetched once and then kept by the service worker.
+let seenKey='seen',forceQ=null;
+const DECKS=(()=>{
+ const TRIVIA={rows:QS.slice(),cats:Object.assign({},CATS)};
+ let list=[],cur='trivia',deck=null,S=null,known=new Set();
+ function rowsOf(d){if(!d||d.format!=='rr-deck/1'||!Array.isArray(d.items)||d.items.length<4||!Array.isArray(d.concepts))throw new Error('not a deck');
+  const ids=new Set(d.concepts.map(c=>c.id));
+  return d.items.map(i=>{if(!ids.has(i.concept)||![i.prompt,i.answer,i.why].every(v=>typeof v==='string'&&v)||!Array.isArray(i.wrong)||i.wrong.length!==3)throw new Error('bad item');
+   return[i.concept,i.level===2?2:1,i.prompt,i.answer,i.wrong.slice(),i.why]})}
+ function use(id,d){const rows=d?rowsOf(d):TRIVIA.rows;QS.splice(0,QS.length,...rows);for(const k in CATS)delete CATS[k];
+  if(d)for(const c of d.concepts)CATS[c.id]=c.name;else Object.assign(CATS,TRIVIA.cats);
+  cur=id;deck=d||null;seenKey=d?'seen_'+id:'seen';seen=new Set(LS.get(seenKey,[]));used.clear();known=new Set(LS.get('ok_'+id,[]));LS.set('deck',id);
+  sel.value=id;titleStats();note()}
+ function load(id){const e=list.find(x=>x.id===id);if(!e)return use('trivia');
+  note('Loading…');fetch('decks/'+e.file).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>use(id,d))
+   .catch(()=>{use('trivia');note('That topic could not be loaded. Open it once with a connection; after that it works offline.')})}
+ const key=i=>deck?deck.items[i].id||i:i;
+ function note(t){const e=list.find(x=>x.id===cur);
+  $('topicnote').textContent=t||(deck?QS.length+' questions in '+deck.concepts.length+' parts. '+known.size+' known so far.'+(e&&!e.reviewed?' Draft: not yet checked by a person.':''):'')}
+
+ // ---- title card: topic chooser and the study button ----
+ const row=document.createElement('label');row.className='pilot';row.innerHTML='<span>Topic</span><select id="topic" aria-label="Topic"><option value="trivia">Trivia mix</option></select>';
+ $('go').insertAdjacentElement('beforebegin',row);
+ const tn=document.createElement('p');tn.className='small';tn.id='topicnote';$('go').insertAdjacentElement('beforebegin',tn);
+ const sb=document.createElement('button');sb.className='ghost';sb.id='study';sb.textContent='Study only, no flying';$('go').insertAdjacentElement('afterend',sb);
+ const sel=$('topic');
+ sel.addEventListener('change',()=>{sel.value==='trivia'?use('trivia'):load(sel.value)});
+ sel.addEventListener('keydown',e=>e.stopPropagation());
+ let want='';try{want=new URLSearchParams(location.search).get('deck')||''}catch(e){}
+ want=want||LS.get('deck','trivia');
+ fetch('decks/index.json').then(r=>r.ok?r.json():[]).then(l=>{list=Array.isArray(l)?l:[];
+  for(const d of list){const o=document.createElement('option');o.value=d.id;o.textContent=d.title;sel.appendChild(o)}
+  if(want!=='trivia'&&list.some(d=>d.id===want)&&state==='title')load(want)}).catch(()=>{});
+
+ // ---- study only: questions one after another on the question card, no flight. A session is up to 12 questions
+ // the player has not yet got right, in the order of the deck's parts; a missed one returns a few cards later.
+ const SESSION=12;
+ const brief=document.createElement('div');brief.className='why';brief.id='qbrief';$('qtext').insertAdjacentElement('beforebegin',brief);
+ const stop=document.createElement('button');stop.className='link';stop.id='studystop';stop.textContent='Stop studying';stop.style.display='none';$('endq').insertAdjacentElement('afterend',stop);
+ function order(){const all=QS.map((q,i)=>i),mix=a=>a.sort(()=>Math.random()-.5);
+  if(!deck)return mix(all);const out=[];for(const c of deck.concepts){const own=mix(all.filter(i=>QS[i][0]===c.id));out.push(...own.filter(i=>QS[i][1]===1),...own.filter(i=>QS[i][1]===2))}return out}  // easier ones first within a part
+ function start(){if(state!=='title')return;au();let todo=order().filter(i=>!known.has(key(i)));
+  if(!todo.length){known.clear();LS.set('ok_'+cur,[]);todo=order()}
+  S={queue:todo.slice(0,SESSION),n:0,first:0,total:Math.min(SESSION,todo.length),again:new Set(),briefed:new Set(),done:false,i:-1};next()}
+ function next(){if(!S)return;if(!S.queue.length)return end();const i=S.queue.shift();S.i=i;S.done=false;S.n++;forceQ=i;askQ('study');
+  const c=QS[i][0];$('qquip').textContent='';
+  if(deck&&!S.briefed.has(c)&&!S.again.has(i)){S.briefed.add(c);const o=deck.concepts.find(x=>x.id===c);if(o&&o.summary){brief.textContent=o.name+'. '+o.summary;brief.classList.add('on')}}
+  $('qres').textContent='Study · question '+S.n+' · '+S.queue.length+' to go';$('quiz').scrollTop=0}
+ function end(){const s=S;S=null;score=0;rightRun=0;state='title';show('title');hud();titleStats();
+  note(s?'Studied '+s.total+': '+s.first+' right first time. '+known.size+' of '+QS.length+' known.':'');$('title').scrollTop=0}
+ $('opts').addEventListener('click',e=>{if(qMode!=='study'||!S||S.done||!e.target.closest('button'))return;S.done=true;
+  const ok=e.target.closest('button').dataset.ok==='1',i=S.i;
+  if(ok){if(!S.again.has(i))S.first++;known.add(key(i));LS.set('ok_'+cur,[...known])}else{S.again.add(i);S.queue.splice(Math.min(3,S.queue.length),0,i)}
+  score=0;rightRun=0;qAct='study';hud();
+  $('qres').textContent=ok?'Right.':'Not yet. This one comes back in a moment.';$('qnext').textContent=S.queue.length?'Next question':'Finish'});
+ // the card's own button would end a run: in study it moves to the next card instead (caught on the way down)
+ $('quiz').addEventListener('click',e=>{if(qAct==='study'&&S&&e.target.id==='qnext'){e.stopPropagation();next()}},true);
+ stop.addEventListener('click',e=>{e.stopPropagation();end()});
+ sb.addEventListener('click',start);
+ {const p0=pickQ;pickQ=function(){if(forceQ!=null){const i=forceQ;forceQ=null;return i}return p0()}}
+ {const a0=askQ;askQ=function(m){brief.classList.remove('on');const r=a0.apply(null,arguments),st=m==='study';
+  $('qhard').textContent=st?'Harder':'Hard · +5';$('endq').style.display=st?'none':'';stop.style.display=st?'':'none';return r}}
+ return{get id(){return cur},get list(){return list},get study(){return S?{n:S.n,left:S.queue.length,first:S.first,i:S.i}:null},get known(){return known.size},use,load}})();
+RR_DEBUG.decks=()=>({id:DECKS.id,list:DECKS.list.map(d=>d.id),questions:QS.length,cats:Object.values(CATS),study:DECKS.study,known:DECKS.known,seenKey});
+// ==== DECKS END ====
 
 let last=0;function loop(t){const dt=Math.min(.033,Math.max(0,(t-last)/1000));last=t;if(fit()){update(dt);FX.tick(dt);LOG.tick();BOMB.step(dt);draw();FX.render()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);hud();

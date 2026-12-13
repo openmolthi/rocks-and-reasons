@@ -1,0 +1,878 @@
+{
+ "format": "rr-deck/1",
+ "id": "good-doctor-nina",
+ "title": "The Good Doctor: auditioning for Nina",
+ "language": "en",
+ "audience": "Young actors preparing for The Audition scene",
+ "made": {
+  "at": "2026-12-13",
+  "by": "Molthi deck maker, version 1",
+  "reviewed": false
+ },
+ "source": {
+  "kind": "research",
+  "private": false,
+  "label": "Public sources about Neil Simon's play (publisher's cast list and summary, encyclopedia plot overview, reviews) and Chekhov's Three Sisters in the 1916 Julius West translation. Not made from the script itself: no lines of Neil Simon's text are quoted, and wording in your script will differ from the translation used here."
+ },
+ "concepts": [
+  {
+   "id": "play",
+   "name": "The play",
+   "needs": [],
+   "summary": "The Good Doctor is a 1973 comedy by Neil Simon, built from short stories by the Russian writer Anton Chekhov, who was also a doctor. It is not one story but a string of short scenes set in 19th-century Russia. A narrator called the Writer talks to the audience and links them. A handful of actors play all the parts."
+  },
+  {
+   "id": "scenes",
+   "name": "The other scenes",
+   "needs": [
+    "play"
+   ],
+   "summary": "Each scene shows an ordinary person in an awkward, very human fix: a clerk who sneezes on a general, a governess who lets herself be cheated, a man with toothache, a tramp who offers to drown for money, a woman who wears down a banker. Knowing them shows you understand the whole show, not only your part."
+  },
+  {
+   "id": "audition",
+   "name": "The Audition scene",
+   "needs": [
+    "play"
+   ],
+   "summary": "In Act II a young actress, known as Nina, auditions for the Writer's next play. She says she walked four days from Odessa to Moscow, she is feverish, and she spends much of her time telling him how wonderful he is. He is only a Voice from the dark theatre, and he is impatient. Then she performs from Chekhov's Three Sisters, playing all three sisters herself, and the scene turns from funny to moving."
+  },
+  {
+   "id": "sisters",
+   "name": "Three Sisters: what Nina performs",
+   "needs": [
+    "audition"
+   ],
+   "summary": "Three Sisters is a play by Chekhov, first staged in 1901. Olga, Masha and Irina live in a provincial town and long to return to Moscow. At the end the army leaves town to the sound of a band. Masha has lost the man she loves, Irina's fiance has been killed in a duel, and the three stand together and decide they must go on living and working."
+  },
+  {
+   "id": "chekhov",
+   "name": "Chekhov",
+   "needs": [],
+   "summary": "Anton Chekhov (1860 to 1904) was a Russian doctor who wrote hundreds of short stories and four great plays: The Seagull, Uncle Vanya, Three Sisters and The Cherry Orchard. His characters often feel more than they say. In The Seagull there is a young woman who dreams of being an actress. Her name is Nina."
+  },
+  {
+   "id": "acting",
+   "name": "Playing Nina (a coach's view)",
+   "needs": [
+    "audition",
+    "sisters"
+   ],
+   "summary": "These are acting choices, not facts, and your director may want something different. The idea behind them: Nina is not trying to be funny. She wants this chance more than anything, she is ill and exhausted, and she is talking to her hero. Play that truthfully and the laughs come by themselves. Then, in the Three Sisters speech, let everything become still and simple."
+  }
+ ],
+ "items": [
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "Who wrote the play The Good Doctor?",
+   "answer": "Neil Simon",
+   "wrong": [
+    "Anton Chekhov",
+    "Arthur Miller",
+    "Tom Stoppard"
+   ],
+   "why": "Neil Simon wrote the play in 1973. Chekhov wrote the short stories it is built from.",
+   "evidence": "Encyclopedia: a comedy with music written by Neil Simon",
+   "id": "i-6d4c5a04"
+  },
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "Whose short stories is The Good Doctor based on?",
+   "answer": "Anton Chekhov",
+   "wrong": [
+    "Leo Tolstoy",
+    "Nikolai Gogol",
+    "Fyodor Dostoevsky"
+   ],
+   "why": "The scenes come from stories by Chekhov, many of them comic pieces from early in his career.",
+   "evidence": "Encyclopedia: based on short stories and other works of Anton Chekhov",
+   "id": "i-e3127aa4"
+  },
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "Why is the play called The Good Doctor?",
+   "answer": "Chekhov was a trained doctor",
+   "wrong": [
+    "Its hero cures a whole village",
+    "Neil Simon studied medicine",
+    "It was first staged in a hospital"
+   ],
+   "why": "The title points to Chekhov himself, who qualified and worked as a physician while he wrote.",
+   "evidence": "Publisher's author note: Chekhov practiced as a medical doctor",
+   "id": "i-e9888124"
+  },
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "How is The Good Doctor put together?",
+   "answer": "As a series of short, separate scenes",
+   "wrong": [
+    "As one long story spread over three acts",
+    "As a single unbroken monologue",
+    "As a musical with one love plot"
+   ],
+   "why": "It is a set of comic sketches. Each has its own characters and its own small story.",
+   "evidence": "Publisher: a series of comic vignettes narrated by the Writer",
+   "id": "i-01fbd913"
+  },
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "Which character speaks to the audience and links the scenes?",
+   "answer": "The Writer",
+   "wrong": [
+    "The Doctor",
+    "The General",
+    "The Governess"
+   ],
+   "why": "The Writer is the narrator. He stands for Chekhov, and a little for Neil Simon too.",
+   "evidence": "Publisher: narrated by the Writer",
+   "id": "i-aa7e1fe1"
+  },
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "In which year did The Good Doctor open on Broadway?",
+   "answer": "1973",
+   "wrong": [
+    "1904",
+    "1948",
+    "1991"
+   ],
+   "why": "It opened at the Eugene O'Neill Theatre in New York on 27 November 1973.",
+   "evidence": "Publisher: opened on Broadway on November 27, 1973",
+   "id": "i-0c03d3d5"
+  },
+  {
+   "concept": "play",
+   "level": 1,
+   "prompt": "Where and when are the scenes set?",
+   "answer": "Russia in the 19th century",
+   "wrong": [
+    "Paris in the 1920s",
+    "New York City in the 1970s",
+    "London in the 1600s"
+   ],
+   "why": "Simon kept Chekhov's Russian world, so costume, manners and names all belong to that time.",
+   "evidence": "Publisher: time period 19th century, period costumes",
+   "id": "i-c6b51c5f"
+  },
+  {
+   "concept": "play",
+   "level": 2,
+   "prompt": "The play is written for two women and three men. What does that mean for the actors?",
+   "answer": "Each one plays several different characters",
+   "wrong": [
+    "Each one has only a single small part",
+    "Half of the scenes are always cut",
+    "The Writer alone plays every part in the show"
+   ],
+   "why": "Five actors cover every role in the show, so a director looks for people who can change quickly from one character to another.",
+   "evidence": "Publisher: cast size 2w, 3m",
+   "id": "i-08268c5b"
+  },
+  {
+   "concept": "play",
+   "level": 2,
+   "prompt": "The play is called a comedy with music. Which scene is told as a song?",
+   "answer": "Too Late for Happiness",
+   "wrong": [
+    "The Sneeze",
+    "Surgery",
+    "The Drowned Man"
+   ],
+   "why": "In Too Late for Happiness an older man and woman sing about whether there is still time for each other.",
+   "evidence": "Encyclopedia: an older man and woman contemplate making time for each other in song",
+   "id": "i-72e16ec0"
+  },
+  {
+   "concept": "play",
+   "level": 2,
+   "prompt": "What trouble does the Writer have as he talks to the audience?",
+   "answer": "He is stuck and cannot write",
+   "wrong": [
+    "He is afraid of being on stage",
+    "He has lost his only manuscript",
+    "He has been banned from the theatre"
+   ],
+   "why": "He suffers from writer's block, and the scenes are the stories he turns over while trying to get going.",
+   "evidence": "Encyclopedia: an unnamed writer suffers from writer's block",
+   "id": "i-0d93f0f8"
+  },
+  {
+   "concept": "scenes",
+   "level": 1,
+   "prompt": "In The Sneeze, what starts all the trouble?",
+   "answer": "A clerk sneezes on a general",
+   "wrong": [
+    "A general sneezes on a clerk",
+    "A dentist sneezes on a patient",
+    "A writer sneezes on an actress"
+   ],
+   "why": "The clerk cannot stop apologising, and his fear of having offended an important man grows out of all proportion.",
+   "evidence": "Encyclopedia: a government clerk over-apologizes after accidentally sneezing on a general",
+   "id": "i-7033252a"
+  },
+  {
+   "concept": "scenes",
+   "level": 1,
+   "prompt": "In The Governess, what does the mistress do to Julia?",
+   "answer": "Cuts her pay bit by bit, as a test",
+   "wrong": [
+    "Makes her the head housekeeper",
+    "Accuses her of stealing the silver",
+    "Sends her to Moscow to study"
+   ],
+   "why": "She invents reasons to take money off the wages to see whether Julia will stand up for herself. Julia does not.",
+   "evidence": "Encyclopedia: a test to see if she would stand up for herself. She did not.",
+   "id": "i-a925012b"
+  },
+  {
+   "concept": "scenes",
+   "level": 1,
+   "prompt": "In Surgery, why does the sexton come for help?",
+   "answer": "He has a toothache",
+   "wrong": [
+    "He has a broken arm",
+    "He has a high fever",
+    "He cannot stop sneezing"
+   ],
+   "why": "He wants a tooth seen to, and the eagerness of the man treating him soon frightens him more than the pain.",
+   "evidence": "Encyclopedia: a sexton visits the dentist complaining of a toothache",
+   "id": "i-f371f11f"
+  },
+  {
+   "concept": "scenes",
+   "level": 1,
+   "prompt": "In The Drowned Man, what does the tramp offer to do for money?",
+   "answer": "Pretend to drown",
+   "wrong": [
+    "Rescue a lost child",
+    "Teach swimming",
+    "Row a ferry"
+   ],
+   "why": "He treats fake drowning as a show and names his price for it.",
+   "evidence": "Encyclopedia: an entrepreneurial tramp pretends to drown himself to make money",
+   "id": "i-06eaf2fc"
+  },
+  {
+   "concept": "scenes",
+   "level": 1,
+   "prompt": "Where does A Defenseless Creature take place?",
+   "answer": "In a bank",
+   "wrong": [
+    "In a theatre",
+    "At a dentist's",
+    "On a pier"
+   ],
+   "why": "A woman badgers a sick bank manager for money until he can take no more.",
+   "evidence": "Publisher: a feisty old woman storms a bank and upbraids the manager",
+   "id": "i-49040a22"
+  },
+  {
+   "concept": "scenes",
+   "level": 2,
+   "prompt": "Which scene comes just before The Audition?",
+   "answer": "The Drowned Man",
+   "wrong": [
+    "The Sneeze",
+    "The Governess",
+    "The Arrangement"
+   ],
+   "why": "Act II runs The Drowned Man, The Audition, A Defenseless Creature, The Arrangement, and then the Writer closes the evening.",
+   "evidence": "Publisher's scene list, Act II",
+   "id": "i-d2c24403"
+  },
+  {
+   "concept": "scenes",
+   "level": 2,
+   "prompt": "What do most of the scenes have in common?",
+   "answer": "An ordinary person in an awkward, human fix",
+   "wrong": [
+    "A murder that is only solved at the very end",
+    "A ruler who loses his throne",
+    "A ghost who gives good advice"
+   ],
+   "why": "Clerks, governesses, patients and beggars: small people, small disasters, and affection for all of them.",
+   "evidence": "Publisher: the portraits affectionate, the humor infectious",
+   "id": "i-adf00b83"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "Which two characters does the published cast list give for The Audition?",
+   "answer": "Girl and Voice",
+   "wrong": [
+    "Nina and Olga",
+    "Writer and General",
+    "Actress and Director"
+   ],
+   "why": "The script calls them simply Girl and Voice. The girl is the part known as Nina.",
+   "evidence": "Publisher's cast list: The Audition: GIRL, VOICE",
+   "id": "i-bef3e2f4"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "Which city has Nina come from?",
+   "answer": "Odessa",
+   "wrong": [
+    "St Petersburg",
+    "Yalta",
+    "Riga"
+   ],
+   "why": "Odessa is a port on the Black Sea, far to the south of Moscow.",
+   "evidence": "Encyclopedia: an actress who walked four days from Odessa to Moscow",
+   "id": "i-87fedb07"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "In which city does the audition happen?",
+   "answer": "Moscow",
+   "wrong": [
+    "Odessa",
+    "Paris",
+    "Vienna"
+   ],
+   "why": "She has travelled to Moscow, the centre of Russian theatre, to be seen.",
+   "evidence": "Encyclopedia: from Odessa to Moscow to audition",
+   "id": "i-ce67b5c9"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "How does Nina say she got to the audition?",
+   "answer": "She walked for four days",
+   "wrong": [
+    "She took the night train",
+    "She rode with a circus",
+    "She sailed up the river"
+   ],
+   "why": "The journey on foot is the first thing that shows how much this chance means to her.",
+   "evidence": "Encyclopedia: walked four days from Odessa to Moscow",
+   "id": "i-e90a27f8"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "Who is Nina auditioning for?",
+   "answer": "The Writer, for his next play",
+   "wrong": [
+    "A circus owner, for a tour",
+    "A general's wife, as governess",
+    "A school head, for a place"
+   ],
+   "why": "She is in front of the author she admires most, which is why she can hardly get to the acting.",
+   "evidence": "Encyclopedia: to audition for the writer's next play",
+   "id": "i-64d96091"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "What does Nina spend much of her audition time doing?",
+   "answer": "Praising the writer",
+   "wrong": [
+    "Singing folk songs",
+    "Arguing about pay",
+    "Reciting her own poems"
+   ],
+   "why": "She gushes about his work instead of starting, which is funny and tries his patience.",
+   "evidence": "Encyclopedia: uses most of her audition time to gush over the writer",
+   "id": "i-059c6e57"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "Why is the other character called the Voice?",
+   "answer": "He speaks unseen from the dark theatre",
+   "wrong": [
+    "He sings every one of his lines",
+    "He is a ghost from one of the Writer's stories",
+    "He is heard through a telephone"
+   ],
+   "why": "Nina is alone on stage. The man judging her is somewhere out in the darkness of the auditorium.",
+   "evidence": "Study guide: the Voice in the darkness of the theatre",
+   "id": "i-1f62aa05"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "What is wrong with Nina's health as she auditions?",
+   "answer": "She has a high fever",
+   "wrong": [
+    "She has a broken ankle",
+    "She has lost her voice",
+    "She can hardly see"
+   ],
+   "why": "She is ill and auditions anyway. Nothing is going to make her miss this.",
+   "evidence": "Scene summary: Nina auditions for a role despite having a high fever",
+   "id": "i-8cd3f1df"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "What does Nina finally perform for the Voice?",
+   "answer": "A scene from Three Sisters",
+   "wrong": [
+    "A speech from Hamlet",
+    "A song from a French operetta",
+    "A scene from The Sneeze"
+   ],
+   "why": "She chooses a serious scene from a play by Chekhov himself.",
+   "evidence": "Review: a serious scene from Chekhov's Three Sisters",
+   "id": "i-2a99827e"
+  },
+  {
+   "concept": "audition",
+   "level": 1,
+   "prompt": "In which act does The Audition come?",
+   "answer": "Act II",
+   "wrong": [
+    "Act I",
+    "The prologue",
+    "The interval"
+   ],
+   "why": "It is the second scene after the interval.",
+   "evidence": "Publisher's scene list, Act II",
+   "id": "i-d52574a5"
+  },
+  {
+   "concept": "audition",
+   "level": 2,
+   "prompt": "What is unusual about the way Nina performs her scene?",
+   "answer": "She plays all three sisters herself",
+   "wrong": [
+    "She performs the scene in French",
+    "She keeps her back to the house",
+    "She mimes it all without a single word"
+   ],
+   "why": "One actor, three characters, one after another. It is the showpiece of the part.",
+   "evidence": "Review: performs the roles of all three sisters",
+   "id": "i-121453f7"
+  },
+  {
+   "concept": "audition",
+   "level": 2,
+   "prompt": "How does the Voice's attitude change during the scene?",
+   "answer": "From impatient to moved",
+   "wrong": [
+    "From kind to furious",
+    "From amused to quite bored",
+    "From scared to calm"
+   ],
+   "why": "She irritates him at first with her chatter, then wins him completely once she acts.",
+   "evidence": "Study guide: a young inexperienced actress annoys and then enchants the Voice",
+   "id": "i-9a2092e3"
+  },
+  {
+   "concept": "audition",
+   "level": 2,
+   "prompt": "Odessa is more than 1,000 km from Moscow. What does walking it in four days tell us?",
+   "answer": "It is impossible: a comic sign of her eagerness",
+   "wrong": [
+    "Russian roads were unusually fast then",
+    "She is lying in order to cheat the Writer of money",
+    "The play is really set in the future"
+   ],
+   "why": "Nobody walks 250 km a day. The absurd claim is a joke, and it also tells us she would do anything to be here.",
+   "evidence": "Geography: Odessa to Moscow is about 1,100 km in a straight line",
+   "id": "i-917fed7e"
+  },
+  {
+   "concept": "audition",
+   "level": 2,
+   "prompt": "What does the scene turn into when Nina starts her Three Sisters speech?",
+   "answer": "Real, moving acting",
+   "wrong": [
+    "A slapstick chase scene",
+    "A magic trick",
+    "A sword fight"
+   ],
+   "why": "After all the comedy, she is suddenly very good. Reviewers call this moment a highlight of the whole play.",
+   "evidence": "Review: her beautiful delivery of a serious scene is a major highlight",
+   "id": "i-32e11d9c"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "Who wrote the play Three Sisters?",
+   "answer": "Anton Chekhov",
+   "wrong": [
+    "Neil Simon",
+    "Henrik Ibsen",
+    "Konstantin Stanislavski"
+   ],
+   "why": "So Nina is performing Chekhov to the Writer, who stands for Chekhov. She is acting his own words back to him.",
+   "evidence": "Three Sisters, title page",
+   "id": "i-c8d81721"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "What are the three sisters called?",
+   "answer": "Olga, Masha and Irina",
+   "wrong": [
+    "Anna, Vera and Nina",
+    "Sonya, Elena and Marina",
+    "Varya, Anya and Dunyasha"
+   ],
+   "why": "Olga, Masha and Irina Prozorov. The other names come from different Chekhov plays.",
+   "evidence": "Three Sisters, list of characters",
+   "id": "i-aa0263db"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "Which city do the three sisters long to go back to?",
+   "answer": "Moscow",
+   "wrong": [
+    "Odessa",
+    "Paris",
+    "Kiev"
+   ],
+   "why": "They dream of Moscow all through the play and never get there. Nina, by contrast, has actually made the journey.",
+   "evidence": "Three Sisters, Act I",
+   "id": "i-0d59ca18"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "Who is the eldest of the three sisters?",
+   "answer": "Olga",
+   "wrong": [
+    "Masha",
+    "Irina",
+    "Natasha"
+   ],
+   "why": "Olga is the eldest, a teacher, and the one who holds the other two at the end.",
+   "evidence": "Three Sisters, Act I and Act IV",
+   "id": "i-cebbff79"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "Who is the youngest of the three sisters?",
+   "answer": "Irina",
+   "wrong": [
+    "Olga",
+    "Masha",
+    "Anfisa"
+   ],
+   "why": "Irina is the youngest. The play begins on her name day, when she is twenty.",
+   "evidence": "Three Sisters, Act I",
+   "id": "i-78ef426b"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "What sound is heard while the sisters speak at the very end?",
+   "answer": "A military band marching away",
+   "wrong": [
+    "Church bells for a wedding",
+    "A storm breaking over the sea",
+    "A train whistle at the station"
+   ],
+   "why": "The soldiers who brought life to the town are leaving. The cheerful music against their grief is what makes the ending hurt.",
+   "evidence": "Three Sisters, Act IV: 'Oh, how the music plays! They are leaving us'",
+   "id": "i-2d4c7959"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "Why is Irina grieving in the final scene?",
+   "answer": "Her fiance has just been killed in a duel",
+   "wrong": [
+    "Her family house has just burned to the ground",
+    "She has just failed her teaching exam",
+    "Her sister has just left for Moscow"
+   ],
+   "why": "Baron Tuzenbach, whom she was to marry the next day, has been shot. She has only just been told.",
+   "evidence": "Three Sisters, Act IV: 'I knew it, I knew it'",
+   "id": "i-53ebd3a4"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "Why is Masha grieving in the final scene?",
+   "answer": "The man she loves has left with the army",
+   "wrong": [
+    "Her husband has died in the night",
+    "She has lost her place at school",
+    "Her youngest child has fallen gravely ill"
+   ],
+   "why": "Masha loves Vershinin, an officer, and he has marched off with his regiment for good.",
+   "evidence": "Three Sisters, Act IV: 'one has quite left us, quite and for ever'",
+   "id": "i-0cba1297"
+  },
+  {
+   "concept": "sisters",
+   "level": 1,
+   "prompt": "What does Irina decide she will do with her life?",
+   "answer": "Work, as a teacher",
+   "wrong": [
+    "Act, on the stage",
+    "Marry, for money",
+    "Travel, to see Paris"
+   ],
+   "why": "She says she will go away alone, teach, and give her life to people who need it.",
+   "evidence": "Three Sisters, Act IV: 'I'll teach and give my whole life to those who, perhaps, need it'",
+   "id": "i-64c491a4"
+  },
+  {
+   "concept": "sisters",
+   "level": 2,
+   "prompt": "In Chekhov's play, in what order do the sisters speak in the last passage?",
+   "answer": "Masha, then Irina, then Olga",
+   "wrong": [
+    "Olga, then Masha, then Irina",
+    "Irina, then Olga, then Masha",
+    "Olga, then Irina, then Masha"
+   ],
+   "why": "Masha begins, Irina follows, and Olga, the eldest, has the last and longest speech. Check your own script: an adaptation may trim or reorder it.",
+   "evidence": "Three Sisters, Act IV, final page",
+   "id": "i-7ca8fc54"
+  },
+  {
+   "concept": "sisters",
+   "level": 2,
+   "prompt": "Which of these is the last line of Three Sisters, in one English translation?",
+   "answer": "If only we could know",
+   "wrong": [
+    "To Moscow, at once",
+    "The rest is silence",
+    "I am a seagull"
+   ],
+   "why": "Olga's last words. The sisters do not get an answer; they only wish for one.",
+   "evidence": "Three Sisters, Act IV: 'If only we could know, if only we could know!'",
+   "id": "i-85465a74"
+  },
+  {
+   "concept": "sisters",
+   "level": 2,
+   "prompt": "What is the feeling of the ending of Three Sisters?",
+   "answer": "Grief that turns into a decision to go on",
+   "wrong": [
+    "Pure joy at a long-awaited wedding",
+    "Anger and a promise of revenge",
+    "Terror at the news of a coming war"
+   ],
+   "why": "They have lost nearly everything, and still each of them says some form of 'we must live'.",
+   "evidence": "Three Sisters, Act IV: 'We must live... we must live'",
+   "id": "i-34f27183"
+  },
+  {
+   "concept": "sisters",
+   "level": 2,
+   "prompt": "When and where was Three Sisters first staged?",
+   "answer": "1901, at the Moscow Art Theatre",
+   "wrong": [
+    "1601, at the Globe in London",
+    "1879, at the Royal Theatre, Copenhagen",
+    "1949, at a theatre on Broadway"
+   ],
+   "why": "It was written for the Moscow Art Theatre, the company that made Chekhov's plays famous.",
+   "evidence": "Translator's introduction: The Three Sisters (1901)",
+   "id": "i-5a829c0f"
+  },
+  {
+   "concept": "chekhov",
+   "level": 1,
+   "prompt": "Which of these plays is by Chekhov?",
+   "answer": "The Cherry Orchard",
+   "wrong": [
+    "A Doll's House",
+    "The Inspector General",
+    "The Lower Depths"
+   ],
+   "why": "The Cherry Orchard was his last play. The others are by Ibsen, Gogol and Gorky.",
+   "evidence": "Collected plays of Chekhov, contents",
+   "id": "i-e68150d0"
+  },
+  {
+   "concept": "chekhov",
+   "level": 1,
+   "prompt": "In which Chekhov play does a young woman called Nina dream of being an actress?",
+   "answer": "The Seagull",
+   "wrong": [
+    "Uncle Vanya",
+    "The Cherry Orchard",
+    "Ivanov"
+   ],
+   "why": "Nina Zarechnaya in The Seagull is Chekhov's most famous young actress. The girl in The Audition shares her first name, which is unlikely to be an accident.",
+   "evidence": "The Seagull, list of characters",
+   "id": "i-7c41cce9"
+  },
+  {
+   "concept": "chekhov",
+   "level": 1,
+   "prompt": "Where and when did Chekhov live?",
+   "answer": "Russia, in the late 1800s",
+   "wrong": [
+    "France, in the 1700s",
+    "England, in the 1600s",
+    "America, in the 1950s"
+   ],
+   "why": "He was born in 1860 and died in 1904, aged 44.",
+   "evidence": "Publisher's author note: Anton Chekhov (1860-1904)",
+   "id": "i-e33c821e"
+  },
+  {
+   "concept": "chekhov",
+   "level": 2,
+   "prompt": "Which company, co-founded by Stanislavski, made Chekhov's plays famous?",
+   "answer": "The Moscow Art Theatre",
+   "wrong": [
+    "The Comedie-Francaise",
+    "The Globe Theatre",
+    "The Abbey Theatre"
+   ],
+   "why": "Its truthful, detailed style of acting suited his writing, and it still has a seagull as its emblem.",
+   "evidence": "Translator's introduction to the plays",
+   "id": "i-878e412a"
+  },
+  {
+   "concept": "chekhov",
+   "level": 2,
+   "prompt": "Chekhov's plays are famous for subtext. What is subtext?",
+   "answer": "What characters feel but do not say",
+   "wrong": [
+    "Notes printed under the script",
+    "Lines spoken to the audience",
+    "Words sung between the scenes"
+   ],
+   "why": "His people talk about tea and weather while their hearts are breaking. The actor has to play what is underneath.",
+   "evidence": "General theatre term",
+   "id": "i-db45d8aa"
+  },
+  {
+   "concept": "chekhov",
+   "level": 2,
+   "prompt": "Why did the young Chekhov write so many short comic stories?",
+   "answer": "To earn money while he studied medicine",
+   "wrong": [
+    "To win a bet he had made with Tolstoy",
+    "Because doctors were forbidden to write plays",
+    "To teach Russian to his patients' children"
+   ],
+   "why": "He supported his family by selling funny pieces to magazines. Several of those early stories became scenes in The Good Doctor.",
+   "evidence": "Biography of Chekhov's early career",
+   "id": "i-c3547f05"
+  },
+  {
+   "concept": "acting",
+   "level": 1,
+   "prompt": "What does Nina want most in this scene?",
+   "answer": "A chance from the writer she admires",
+   "wrong": [
+    "To embarrass the famous writer",
+    "Her money back for the journey",
+    "To direct his next play herself"
+   ],
+   "why": "Everything she does, the praise, the chatter, the apology, comes from wanting to be given one chance.",
+   "evidence": "Coach's view",
+   "id": "i-21450a40"
+  },
+  {
+   "concept": "acting",
+   "level": 1,
+   "prompt": "Nina's comedy works best when the actor does what?",
+   "answer": "Plays her completely sincerely",
+   "wrong": [
+    "Winks at the audience often",
+    "Rushes on to each punchline",
+    "Puts on a funny little voice"
+   ],
+   "why": "Nina is not joking. The audience laughs because she means every word so much.",
+   "evidence": "Coach's view",
+   "id": "i-d3ee4d40"
+  },
+  {
+   "concept": "acting",
+   "level": 1,
+   "prompt": "The Voice is out in the dark auditorium. Where should Nina send her lines?",
+   "answer": "Out front, into the house",
+   "wrong": [
+    "Off into the wings",
+    "Down to the floor",
+    "Up to the back wall"
+   ],
+   "why": "She is trying to find one person in the darkness. Looking out, and not quite seeing him, tells the whole situation.",
+   "evidence": "Coach's view",
+   "id": "i-6154920e"
+  },
+  {
+   "concept": "acting",
+   "level": 1,
+   "prompt": "Before an audition, what is worth knowing besides your own lines?",
+   "answer": "The whole scene and what your character wants",
+   "wrong": [
+    "Only the first line and the very last one",
+    "The ages of the other people auditioning",
+    "How many seats there are in the theatre"
+   ],
+   "why": "A director can change any instruction on the spot. If you know what Nina wants, you can adjust and still make sense.",
+   "evidence": "Coach's view",
+   "id": "i-127a86c9"
+  },
+  {
+   "concept": "acting",
+   "level": 2,
+   "prompt": "In acting, what are the stakes of a scene?",
+   "answer": "What the character stands to win or lose",
+   "wrong": [
+    "The wooden posts that hold up the set",
+    "The number of lines each actor speaks",
+    "The order in which the actors come on"
+   ],
+   "why": "Nina's stakes are high: she has come a huge distance, she is ill, and this may be her only chance.",
+   "evidence": "General theatre term",
+   "id": "i-d2d5dda0"
+  },
+  {
+   "concept": "acting",
+   "level": 2,
+   "prompt": "Why keep Nina's fever and tiredness in mind even when no line mentions them?",
+   "answer": "They raise the stakes: she risks her health",
+   "wrong": [
+    "They give her a reason to be angry",
+    "They excuse any line she forgets",
+    "They mean she ought to whisper"
+   ],
+   "why": "She is running on willpower. A small sign of it now and then makes her courage visible.",
+   "evidence": "Coach's view",
+   "id": "i-fd320665"
+  },
+  {
+   "concept": "acting",
+   "level": 2,
+   "prompt": "Nina plays three sisters in one speech. What helps the audience follow who is speaking?",
+   "answer": "A clear change of voice and posture for each",
+   "wrong": [
+    "Calling out each sister's name before she speaks",
+    "Keeping one even tone from beginning to end",
+    "Turning once in a circle between the sisters"
+   ],
+   "why": "Give each sister her own place to look, her own weight and her own pace, and change cleanly between them.",
+   "evidence": "Coach's view",
+   "id": "i-c12183b2"
+  },
+  {
+   "concept": "acting",
+   "level": 2,
+   "prompt": "When Nina begins the Three Sisters speech, which is the strongest choice?",
+   "answer": "Become still and simple",
+   "wrong": [
+    "Grow even more frantic",
+    "Speed up to get through",
+    "Play it all for laughs"
+   ],
+   "why": "The contrast with her nervous chatter is what moves the Voice. The less she pushes, the more we believe her.",
+   "evidence": "Coach's view",
+   "id": "i-d45ad1cd"
+  }
+ ]
+}
